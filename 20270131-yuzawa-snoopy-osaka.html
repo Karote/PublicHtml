@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027/1/31（日）越後湯澤 → 史努比博物館 → 大阪</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#1f2328; --muted:#5f6670; --line:#e3ded3;
+    --accent:#c8102e; --accent-soft:#fbe9ec;
+    --ok:#1a7f37; --ok-soft:#e6f4ea;
+    --warn:#9a6700; --warn-soft:#fff4d6;
+    --shink:#0b5cad; --local:#2e8b57; --walk:#8a6d3b; --stay:#c8102e; --bag:#6f42c1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Hiragino Sans",system-ui,sans-serif;
+    line-height:1.65;font-size:16px}
+  .wrap{max-width:920px;margin:0 auto;padding:24px 16px 64px}
+  header{padding:8px 0 16px}
+  h1{font-size:1.6rem;margin:0 0 4px;line-height:1.3}
+  .sub{color:var(--muted);margin:0}
+  h2{font-size:1.2rem;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  h2 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;
+    background:var(--ink);color:#fff;font-size:.85rem;flex:none}
+  h3{font-size:1rem;margin:16px 0 6px}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .verdict{display:flex;gap:16px;align-items:flex-start;background:var(--ok-soft);
+    border:1px solid #b7dfc2;border-radius:14px;padding:18px 20px;margin:12px 0 4px}
+  .verdict .big{font-size:2.2rem;line-height:1;color:var(--ok);flex:none}
+  .verdict p{margin:2px 0}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .kpi .v{font-size:1.35rem;font-weight:700}
+  .kpi .l{color:var(--muted);font-size:.85rem}
+  /* route strip */
+  .route{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px}
+  .stop{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem;white-space:nowrap}
+  .stop.hl{background:var(--accent-soft);border-color:#f0b7c1;color:var(--accent);font-weight:700}
+  .stop.bag{border-color:#d6c8f0;background:#f3eefc;color:var(--bag)}
+  .arr{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .arr b{font-weight:600}
+  .arr.s b{color:var(--shink)} .arr.l b{color:var(--local)} .arr.w b{color:var(--walk)}
+  /* timeline */
+  .tl{list-style:none;margin:0;padding:0;position:relative}
+  .tl:before{content:"";position:absolute;left:78px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl li{display:grid;grid-template-columns:66px 24px 1fr;gap:0 10px;padding:8px 0;align-items:start}
+  .tl .t{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;padding-top:1px}
+  .tl .dot{width:14px;height:14px;border-radius:50%;margin:5px 0 0 5px;border:3px solid #fff;
+    box-shadow:0 0 0 2px var(--muted);background:var(--muted);position:relative;z-index:1}
+  .tl .shink .dot{background:var(--shink);box-shadow:0 0 0 2px var(--shink)}
+  .tl .local .dot{background:var(--local);box-shadow:0 0 0 2px var(--local)}
+  .tl .walk .dot{background:var(--walk);box-shadow:0 0 0 2px var(--walk)}
+  .tl .stay .dot{background:var(--stay);box-shadow:0 0 0 2px var(--stay)}
+  .tl .bag .dot{background:var(--bag);box-shadow:0 0 0 2px var(--bag)}
+  .tl .what b{display:block}
+  .tl .what small{color:var(--muted);display:block}
+  .tag{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:999px;margin-left:6px;
+    vertical-align:2px;font-weight:600}
+  .tag.s{background:#e3eefb;color:var(--shink)} .tag.l{background:#e4f3ea;color:var(--local)}
+  .tag.w{background:#f3ece0;color:var(--walk)} .tag.m{background:var(--accent-soft);color:var(--accent)}
+  .tag.b{background:#f3eefc;color:var(--bag)} .tag.u{background:var(--warn-soft);color:var(--warn)}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted);margin:0 0 10px}
+  .legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+  /* tables */
+  table{width:100%;border-collapse:collapse;font-size:.93rem}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#faf8f3;font-weight:600}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.total td{font-weight:700;border-top:2px solid var(--ink)}
+  .scroll{overflow-x:auto}
+  .note{background:var(--warn-soft);border:1px solid #f0d98c;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.92rem}
+  .info{background:#eef4fb;border:1px solid #c9dcf2;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.92rem}
+  .tight{margin:6px 0;padding-left:1.3em} .tight li{margin:3px 0}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .opt{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .opt h3{margin-top:0}
+  .rec{border-color:#b7dfc2;background:#f7fcf8}
+  /* checklist */
+  .check{list-style:none;padding:0;margin:0}
+  .check li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .check input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--ok)}
+  .check label{cursor:pointer}
+  .check input:checked + label{color:var(--muted);text-decoration:line-through}
+  .when{font-size:.78rem;color:var(--muted);display:block}
+  footer{color:var(--muted);font-size:.85rem;margin-top:28px}
+  footer a{color:var(--muted)}
+  a{color:var(--shink)}
+  .addr{font-size:.88rem;color:var(--muted)}
+  @media (max-width:560px){
+    .tl:before{left:58px}
+    .tl li{grid-template-columns:48px 20px 1fr;gap:0 8px}
+    .tl .t{font-size:.9rem}
+    h1{font-size:1.35rem}
+  }
+  @media print{
+    body{background:#fff} section.card{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>2027/1/31（日）越後湯澤 → 史努比博物館（町田）→ 大阪</h1>
+  <p class="sub">移動日順路規劃・整理日期 2026/12/07・票價為 2026 年 12 月查到的通常期票價</p>
+</header>
+
+<div class="verdict">
+  <div class="big">✓</div>
+  <div>
+    <p><b>可行，而且順路。</b>從越後湯澤到大阪本來就以「經東京轉東海道新幹線」最快，而史努比博物館就在東海道新幹線「新橫濱站」附近（JR 橫濱線＋東急田園都市線約 26 分）。只要把新幹線拆成「湯澤→東京→新橫濱」和「新橫濱→新大阪」兩段，中間下車去博物館即可。</p>
+    <p>1/31 是<b>星期日</b>，博物館照常開館（10:00–19:00，最後入館 18:30），當期企劃展到 2027/2/28 為止。</p>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">07:50 → 18:40</div><div class="l">民宿出發 → 抵達大阪飯店（推薦方案）</div></div>
+  <div class="kpi"><div class="v">約 3.5 小時</div><div class="l">博物館＋午餐時間（可再加長）</div></div>
+  <div class="kpi"><div class="v">約 2.6 萬日圓</div><div class="l">每位成人交通＋門票（不含餐、寄物）</div></div>
+  <div class="kpi"><div class="v">+約 5 小時</div><div class="l">比不去博物館直達大阪晚到（直達約 13:20 到飯店）</div></div>
+</div>
+
+<!-- 1 路線 -->
+<section class="card">
+  <h2><span class="n">1</span>路線總覽</h2>
+  <div class="route">
+    <span class="stop">湯澤民宿</span><span class="arr w">接送/計程車 <b>10–25 分</b></span>
+    <span class="stop">越後湯澤</span><span class="arr s">上越新幹線 とき <b>約 76 分</b></span>
+    <span class="stop">東京</span><span class="arr s">東海道新幹線 <b>18 分</b></span>
+    <span class="stop bag">新橫濱（寄行李）</span><span class="arr l">JR 橫濱線＋東急田園都市線 <b>約 26 分</b></span>
+    <span class="stop">南町田グランベリーパーク站</span><span class="arr w">步行 <b>4 分</b></span>
+    <span class="stop hl">史努比博物館</span>
+  </div>
+  <div class="route">
+    <span class="stop hl">史努比博物館</span><span class="arr l">原路回 <b>約 30 分</b></span>
+    <span class="stop bag">新橫濱（取行李）</span><span class="arr s">のぞみ <b>約 2 小時 10 分</b></span>
+    <span class="stop">新大阪</span><span class="arr l">JR 京都線→大阪→西九條轉 JR 夢咲線 <b>約 20 分</b></span>
+    <span class="stop">安治川口</span><span class="arr w">步行 <b>約 4–6 分</b></span>
+    <span class="stop">大阪飯店</span>
+  </div>
+  <p class="addr">民宿：728-1 Tsuchitaru, Yuzawa, Minamiuonuma District, Niigata 949-6103<br>
+  博物館：東京都町田市鶴間 3-1-4（官網地址；鶴間 3-4-1 是旁邊的 Grandberry Park 商場）<br>
+  飯店：3 Chome-2-27 Kasugademinami, Konohana Ward, Osaka 554-0023（此花區春日出南 3 丁目，最近車站為 JR 桜島線／夢咲線「安治川口」）</p>
+  <div class="info">為什麼走新橫濱而不是在東京寄行李：回程要從新橫濱搭のぞみ去大阪，行李放在新橫濱就不用再回東京。新橫濱→南町田也比東京→南町田近（博物館官網寫「新橫濱站約 20 分」）。</div>
+</section>
+
+<!-- 2 時間表 -->
+<section class="card">
+  <h2><span class="n">2</span>推薦時間表</h2>
+  <div class="legend">
+    <span style="--c:var(--shink)">新幹線</span><span style="--c:var(--local)">在來線／私鐵</span>
+    <span style="--c:var(--walk)">步行／接送</span><span style="--c:var(--bag)">行李</span><span style="--c:var(--stay)">景點／住宿</span>
+  </div>
+  <ol class="tl">
+    <li class="walk"><span class="t">07:50</span><span class="dot"></span><span class="what"><b>民宿退房，前往越後湯澤站</b><small>民宿接送或計程車，依民宿位置約 10–25 分；雪天多留時間。<span class="tag u">待向民宿確認</span></small></span></li>
+    <li class="shink"><span class="t">08:43</span><span class="dot"></span><span class="what"><b>上越新幹線「とき」越後湯澤 → 東京<span class="tag s">指定席 6,900</span></b><small>08:43 是平日時刻表的班次（前後還有 08:11 とき、09:14 とき）；週日班次出發前再確認。車上可吃車站便當當早午餐。<span class="tag u">週日時刻待確認</span></small></span></li>
+    <li class="shink"><span class="t">09:59</span><span class="dot"></span><span class="what"><b>抵達東京，轉東海道新幹線</b><small>走站內「JR 東日本 → JR 東海」新幹線轉乘口，帶行李預留 15–20 分。</small></span></li>
+    <li class="shink"><span class="t">10:20</span><span class="dot"></span><span class="what"><b>東海道新幹線 東京 → 新橫濱（約 18 分）<span class="tag s">自由席 1,380</span></b><small>のぞみ／ひかり／こだま都停新橫濱，班次很密。行李三邊合計超過 160 cm 的話要改訂「特大行李座位」（見第 5 節）。</small></span></li>
+    <li class="bag"><span class="t">10:40</span><span class="dot"></span><span class="what"><b>新橫濱：寄放行李</b><small>新幹線改札往巴士站方向的電梯廳旁有大／中／小投幣櫃，Cubic Plaza 2F 也有。找不到空櫃就帶著走（博物館有行李寄放處，見第 4 節）。</small></span></li>
+    <li class="local"><span class="t">11:00</span><span class="dot"></span><span class="what"><b>JR 橫濱線（八王子方面）新橫濱 → 長津田 14 分，轉東急田園都市線 → 南町田グランベリーパーク 3 分<span class="tag l">IC 440</span></b><small>橫濱線約每 5–9 分一班（平日資料）。</small></span></li>
+    <li class="walk"><span class="t">11:30</span><span class="dot"></span><span class="what"><b>南町田グランベリーパーク站 → 步行 4 分到博物館</b><small>還有約 25 分空檔，可先逛 Grandberry Park。</small></span></li>
+    <li class="stay"><span class="t">12:00</span><span class="dot"></span><span class="what"><b>史努比博物館 入館（預約 12:00 場次）<span class="tag m">門票約 2,200</span></b><small>企劃展「きょうだいって、いいな Siblings are Wonderful」＋常設展。入館後不限停留時間。館內商店要看完展覽、持門票才能進。</small></span></li>
+    <li class="stay"><span class="t">13:45</span><span class="dot"></span><span class="what"><b>午餐：PEANUTS Cafe（博物館旁 Park Life 棟）或 Grandberry Park 餐廳</b><small>PEANUTS Cafe 10:00–21:00（L.O. 20:00），不需門票。週日中午人多，避開 12 點高峰正好。</small></span></li>
+    <li class="local"><span class="t">15:00</span><span class="dot"></span><span class="what"><b>南町田グランベリーパーク → 長津田 → 新橫濱<span class="tag l">IC 440</span></b><small>約 26–30 分。</small></span></li>
+    <li class="bag"><span class="t">15:30</span><span class="dot"></span><span class="what"><b>新橫濱：取回行李</b></span></li>
+    <li class="shink"><span class="t">15:50</span><span class="dot"></span><span class="what"><b>のぞみ 新橫濱 → 新大阪（約 2 小時 5–12 分）<span class="tag s">指定席 14,190</span></b><small>のぞみ約每 10 分一班，晚一兩班都可以。</small></span></li>
+    <li class="local"><span class="t">18:00</span><span class="dot"></span><span class="what"><b>新大阪 → 大阪（JR 京都線 4 分）→ 西九條轉 JR 夢咲線（桜島線）→ 安治川口</b><small>大阪→安治川口約 10 分（西九條轉一次車）。車票若買到「大阪市內」，這段通常已含在新幹線乘車券內；若只買到新大阪，另付約 200 多日圓。</small></span></li>
+    <li class="stay"><span class="t">18:40</span><span class="dot"></span><span class="what"><b>安治川口站 → 步行約 4–6 分 → 飯店 check-in</b><small>2/1 去環球影城：安治川口 → ユニバーサルシティ 只要一站。</small></span></li>
+  </ol>
+  <div class="info">
+    <b>時間彈性：</b>
+    <ul class="tight">
+      <li><b>想早點到大阪：</b>改搭 08:11 とき、預約 11:00 場次，整體提前約 30–60 分（但民宿要更早退房）。</li>
+      <li><b>想在博物館待久一點：</b>週日開到 19:00（最後入館 18:30），17:30 左右離開，約 21:00 前可到飯店。不建議更晚，隔天還要去環球影城。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 費用 -->
+<section class="card">
+  <h2><span class="n">3</span>費用估算（每位成人）</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>項目</th><th class="num">日圓</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td>上越新幹線 越後湯澤 → 東京</td><td class="num">6,900</td><td>指定席通常期（運賃 3,520＋特急 3,380，2026/3 調價後）；自由席 6,370</td></tr>
+      <tr><td>東海道新幹線 東京 → 新橫濱</td><td class="num">1,380</td><td>自由席；指定席 ひかり 2,800／のぞみ 3,010</td></tr>
+      <tr><td>新橫濱 ⇄ 南町田グランベリーパーク</td><td class="num">880</td><td>單程 IC 440（JR 260＋東急 180）× 2</td></tr>
+      <tr><td>史努比博物館門票</td><td class="num">約 2,200</td><td>KKday NT$453，或 e+ 海外版 2,000＋10%（官方說明海外通路都加收 10%）</td></tr>
+      <tr><td>東海道新幹線 新橫濱 → 新大阪</td><td class="num">14,190</td><td>のぞみ指定席（運賃 8,580＋特急 5,610）；自由席 13,540</td></tr>
+      <tr><td>新大阪 → 安治川口</td><td class="num">約 220</td><td>乘車券買到「大阪市內」則已包含 <span class="tag u">概估</span></td></tr>
+      <tr class="total"><td>合計</td><td class="num">約 25,770</td><td>不含民宿到車站的接送／計程車、餐費、寄物櫃</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="addr">指定席依季節 ±200（閑散期 −200、繁忙期 +200、最繁忙期 +400）；2027 年 1 月底屬於哪一期尚未查到。兒童票、中高生票另計（博物館：中高生 900、4 歲–小學生 500、未滿 4 歲免費）。</p>
+</section>
+
+<!-- 4 博物館 -->
+<section class="card">
+  <h2><span class="n">4</span>史努比博物館重點資訊</h2>
+  <div class="grid2">
+    <div>
+      <h3>開館與展覽</h3>
+      <ul class="tight">
+        <li>平日 10:00–18:00（最後入館 17:30）</li>
+        <li><b>週六日、假日 10:00–19:00（最後入館 18:30）</b></li>
+        <li>休館：2027/1/1、2027/2/16 → <b>1/31 有開</b></li>
+        <li>企劃展「きょうだいって、いいな Siblings are Wonderful」2026/9/5–2027/2/28</li>
+        <li>入館場次：10:00、10:30、11:00、11:30、12:00、12:30、13:00、13:30、14:00、14:30、15:00、16:00、17:00（17:00 只有週末假日）；入館後不限時間</li>
+      </ul>
+    </div>
+    <div>
+      <h3>門票</h3>
+      <ul class="tight">
+        <li>前售票：一般／大學生 2,000、中高生 900、4 歲–小學生 500</li>
+        <li>當日票：2,200／1,100／700，<b>只在館內人數有餘裕時才賣</b>，週日不保證</li>
+        <li>前售期間：前一個月 1 日 10:00 起到前一天 20:00 → <b>1/31 的票已開賣</b>（2026/12/1 起）</li>
+        <li>購票方式見下方「怎麼買門票」；門票為手機 QR Code</li>
+        <li>不能改期、不能退票；當天晚到仍可入館（視人潮）</li>
+      </ul>
+    </div>
+    <div>
+      <h3>行李</h3>
+      <ul class="tight">
+        <li>館內<b>沒有投幣置物櫃</b>，但行李箱等大件行李可交給<b>寄物處（クローク）</b>保管</li>
+        <li>南町田グランベリーパーク站改札內（廁所後方）有置物櫃：小 26、大 5、特大 5，<b>只收 IC 卡</b></li>
+      </ul>
+    </div>
+    <div>
+      <h3>吃飯</h3>
+      <ul class="tight">
+        <li>PEANUTS Cafe：博物館旁 Park Life 棟，10:00–21:00（L.O. 20:00），不需門票</li>
+        <li>Grandberry Park 是大型 outlet 商場，餐廳選擇多</li>
+        <li>館內不能吃東西（有蓋水壺可以）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="buy">怎麼買門票</h3>
+  <p>官方英文頁寫明：海外旅客的前售票透過 <b>KKday</b> 或 <b>e+ 海外版</b>購買，<b>兩個通路都加收 10%</b>。換算下來成人約 2,200 日圓，跟當日票差不多，但能保證入場。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>通路</th><th>價格</th><th>特點</th></tr></thead>
+    <tbody>
+      <tr><td><b>KKday（推薦）</b><br><a href="https://www.kkday.com/zh-tw/product/251519">商品 #251519</a></td>
+        <td>成人・大學生 NT$453<br>國中・高中 NT$204<br>4 歲–小學生 NT$113<br>未滿 4 歲免費</td>
+        <td>中文介面、台幣付款。日曆選日期、再選場次（10:00–17:00）。立即確認，憑證是 QR Code，現場出示即可入場。<b>不可取消、不可改期，過了預訂日就失效。</b></td></tr>
+      <tr><td><b>e+ 海外版（英文）</b><br><a href="https://eplus.tickets/en/snoopy-overseas/">eplus.tickets</a></td>
+        <td>2,000／900／500 日圓＋10%</td>
+        <td>英文介面、日圓計價。台灣攻略網站說不用註冊會員，可用 VISA／Master／JCB／AMEX、支付寶、微信支付 <span class="tag u">付款方式未在 e+ 頁面親自確認</span>。門票為手機 QR Code。</td></tr>
+      <tr><td>e+ 日本國內版</td>
+        <td>2,000／900／500＋每張 100</td>
+        <td>最便宜，但要註冊 e+ 會員，需要手機號碼與電話驗證，只有日文。外國旅客不建議。</td></tr>
+      <tr><td>現場當日票</td>
+        <td>2,200／1,100／700</td>
+        <td>只在館內人數有餘裕時才賣，星期日不保證買得到。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>KKday 購買步驟</h3>
+  <ol class="tight">
+    <li>打開 KKday「東京史努比博物館門票」，方案選「史努比博物館門票」→「選擇」。</li>
+    <li>日曆切到 <b>2027 年 1 月</b>，點 <b>31</b>。</li>
+    <li>場次選 <b>12:00</b>（配合本規劃；要早一點就選 11:30）。</li>
+    <li>選數量：成人・大學生／國中・高中／4 歲–小學生。未滿 4 歲免費，不用買。</li>
+    <li>「立即訂購」→ 填旅客資料、付款 → 收到 QR Code 憑證。</li>
+    <li>當天在入口出示手機上的 QR Code。KKday 評論提到會換成實體紀念門票卡。</li>
+  </ol>
+  <div class="note">2026/12/07 在 KKday 查看：<b>1/31 可以選，10:00–17:00 各場次都還能點</b>。週日場次可能較早賣完，建議定案後就買。買了不能退，所以先確定 1/31 的行程再下單。</div>
+</section>
+
+<!-- 5 行李 -->
+<section class="card">
+  <h2><span class="n">5</span>大型行李怎麼處理</h2>
+  <div class="grid2">
+    <div class="opt rec">
+      <h3>推薦：新橫濱站寄放</h3>
+      <p>到新橫濱就放進投幣櫃，輕裝去博物館，回來取了直接搭のぞみ。缺點是週日不保證有空的大型櫃。</p>
+    </div>
+    <div class="opt">
+      <h3>備案 A：帶去博物館寄物處</h3>
+      <p>官方 FAQ 明寫行李箱可寄放在寄物處。缺點是要拖著行李轉一次車（長津田），午餐逛街時也要再拖著走。</p>
+    </div>
+    <div class="opt">
+      <h3>備案 B：南町田站置物櫃</h3>
+      <p>大型 5 個、特大型 5 個，只收 IC 卡。數量少，週日可能滿。</p>
+    </div>
+  </div>
+  <div class="note">
+    <b>東海道新幹線的大型行李規定：</b>行李三邊合計 <b>160–250 cm</b>（約 28–29 吋以上的行李箱常會超過）要事先預約「特大荷物スペースつき座席」，沒預約帶上車要付 1,000 日圓手續費；超過 250 cm 不能上車。東京→新橫濱那 18 分鐘也適用。上越新幹線沒有這個制度，車廂的行李放置處不用預約。（2025/7 起東海道新幹線部分車廂連結處的「特大行李區」試行免預約，規定可能再變，出發前請再看官網。）
+  </div>
+  <p class="addr">如果有帶自己的雪板／雪具袋：運動用品的處理方式請事先查 JR 東海規定，或從民宿用宅急便寄回／寄到之後的住處。</p>
+</section>
+
+<!-- 6 風險 -->
+<section class="card">
+  <h2><span class="n">6</span>風險與備案</h2>
+  <ul class="tight">
+    <li><b>下雪延誤：</b>上越新幹線耐雪，但大雪時仍可能延誤；東海道新幹線在關原一帶下雪時會減速。推薦時間表在博物館前留了約 25 分、整天還有約 1.5 小時可壓縮的逛街時間。</li>
+    <li><b>趕不上預約場次：</b>博物館 FAQ 表示當天晚到仍可入館（視館內人潮），週日開到 19:00。</li>
+    <li><b>嚴重停駛：</b>直接放棄博物館，東京站搭のぞみ直達新大阪（門票不能退）。</li>
+    <li><b>早上下山：</b>大雪時民宿到車站的時間會拉長，請和民宿確認接送時間。</li>
+    <li><b>週日人潮：</b>博物館、Grandberry Park、PEANUTS Cafe 週日都比較多人；門票務必先買。</li>
+  </ul>
+</section>
+
+<!-- 7 待辦 -->
+<section class="card">
+  <h2><span class="n">7</span>出發前待辦（勾選會記在這台瀏覽器）</h2>
+  <ul class="check" id="todo">
+    <li><input type="checkbox" id="c1"><label for="c1">在 KKday（或 e+ 海外版）買史努比博物館 1/31 12:00 場次門票（不可退、不可改期）<span class="when">現在就能買；e+ 最晚 1/30 20:00（日本時間）</span></label></li>
+    <li><input type="checkbox" id="c2"><label for="c2">向民宿確認 1/31 早上到越後湯澤站的接送與退房時間<span class="when">訂房確認後</span></label></li>
+    <li><input type="checkbox" id="c3"><label for="c3">量行李箱三邊合計；超過 160 cm 就訂東海道新幹線「特大荷物スペースつき座席」<span class="when">買東海道新幹線票時</span></label></li>
+    <li><input type="checkbox" id="c4"><label for="c4">確認越後湯澤站週日上行班次（とき 08:43 前後）<span class="when">出發前一週</span></label></li>
+    <li><input type="checkbox" id="c5"><label for="c5">購買新幹線票：越後湯澤→東京（JR 東日本）、東京→新橫濱、新橫濱→新大阪（JR 東海）<span class="when">可提前一個月預約</span></label></li>
+    <li><input type="checkbox" id="c6"><label for="c6">IC 卡（Suica／ICOCA 等）儲值，地方線車資與南町田站置物櫃要用<span class="when">抵達日本後</span></label></li>
+    <li><input type="checkbox" id="c7"><label for="c7">出發前一天看天氣與 JR 運行資訊<span class="when">1/30 晚上</span></label></li>
+  </ul>
+</section>
+
+<!-- 8 查證狀態 -->
+<section class="card">
+  <h2><span class="n">8</span>資料查證狀態</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>項目</th><th>狀態</th></tr></thead>
+    <tbody>
+      <tr><td>博物館開館時間、休館日、展覽期間、票價、寄物處、海外通路加收 10%</td><td><span class="tag l">已查官網</span>2026/12/07</td></tr>
+      <tr><td>KKday 價格、1/31 各場次可選</td><td><span class="tag l">已查</span>2026/12/07 KKday 頁面（未下單）</td></tr>
+      <tr><td>e+ 海外版付款方式、免註冊</td><td><span class="tag u">未直接確認</span>e+ 購票頁不開放工具讀取，取自台灣攻略網站</td></tr>
+      <tr><td>上越新幹線票價（2026/3 調價後）、東海道新幹線票價</td><td><span class="tag l">已查</span>票價網站，通常期</td></tr>
+      <tr><td>新橫濱 → 南町田 26 分／440 日圓、新大阪 → 大阪 4 分、大阪 → 安治川口約 10 分</td><td><span class="tag l">已查</span>平日路線搜尋結果</td></tr>
+      <tr><td>飯店到安治川口步行 4–6 分</td><td><span class="tag u">推估</span>依同街區房屋廣告</td></tr>
+      <tr><td>越後湯澤週日班次與到達時間</td><td><span class="tag u">未確認</span>目前只有平日發車時刻（とき約 76 分）</td></tr>
+      <tr><td>民宿到越後湯澤站的時間、接送</td><td><span class="tag u">未確認</span>請向民宿詢問</td></tr>
+      <tr><td>2027 年 1 月底的新幹線季節（閑散／通常／繁忙）</td><td><span class="tag u">未確認</span>指定席 ±200</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<footer>
+  <p>資料來源：
+    <a href="https://snoopymuseum.tokyo/s/smt/page/faq">史努比博物館 FAQ</a>、
+    <a href="https://snoopymuseum.tokyo/s/smt/media/list">門票</a>、
+    <a href="https://snoopymuseum.tokyo/s/smt/page/access">交通</a>、
+    <a href="https://snoopymuseum.tokyo/s/smt/diary/detail/2440">企劃展</a>、
+    <a href="https://snoopymuseum.tokyo/s/smt/page/english">官方英文購票說明</a>、
+    <a href="https://eplus.tickets/en/snoopy-overseas/">e+ 海外購票（英文）</a>、
+    <a href="https://www.kkday.com/zh-tw/product/251519">KKday 門票</a>、
+    <a href="https://watabi.org/articles/snoopy-museum-tokyo-guide">台灣購票攻略</a>、
+    <a href="https://jr-shinkansen.net/articles/fare-joetsu/">上越新幹線票價</a>、
+    <a href="https://shinkansen.tabiris.com/tokyo_yokohama.html">東京–新橫濱票價</a>、
+    <a href="https://ekitan.com/transit/fare/sf-5429/st-3260">新大阪–新橫濱票價</a>、
+    <a href="https://ekitan.com/timetable/railway/line-station/48-6/d1">越後湯澤時刻表</a>、
+    <a href="https://ekitan.com/transit/route/sf-2370/st-3120">新橫濱→南町田</a>、
+    <a href="https://ekitan.com/transit/route/sf-5006/st-9128">大阪→夢咲線</a>、
+    <a href="https://www.tokyu.co.jp/area/minami-machida-grandberry-park/station/coin-locker/">南町田站置物櫃</a>、
+    <a href="https://media.jreast.co.jp/articles/6278">新橫濱站置物櫃</a>、
+    <a href="https://www.jrkyushu.co.jp/railway/ticket/rule/tokudai_baggage/">新幹線特大行李規定</a>、
+    <a href="https://www.nomu.com/mansion/area_osaka/27104/005/">春日出南步行時間</a>
+  </p>
+  <p>時刻依 2026/3/14 改正後的時刻表；2027 年 3 月以前一般不會改。票價、時刻請在出發前再確認一次。</p>
+</footer>
+
+</div>
+<script>
+  (function(){
+    var KEY='trip20270131-todo';
+    var saved={};
+    try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+    document.querySelectorAll('#todo input[type=checkbox]').forEach(function(cb){
+      cb.checked=!!saved[cb.id];
+      cb.addEventListener('change',function(){
+        saved[cb.id]=cb.checked;
+        try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+      });
+    });
+  })();
+</script>
+</body>
+</html>
