@@ -97,10 +97,24 @@
   @media print{
     body{background:#fff} section.card{box-shadow:none;break-inside:avoid}
   }
+  /* trip navigation */
+  .daynav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+    background:rgba(246,244,239,.95);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);padding:8px 0;margin:-8px 0 8px}
+  .daynav a{font-size:.88rem;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:4px 12px;white-space:nowrap}
+  .daynav a.cur{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+  @media print{.daynav{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
+
+<nav class="daynav" aria-label="切換日期">
+  <a href="202701-japan-trip.html">行程總覽</a>
+  <a class="cur" href="20270128-narita-ueno-yuzawa.html" aria-current="page">1/28 抵達日</a>
+  <a href="20270131-yuzawa-snoopy-osaka.html">1/31 移動日</a>
+</nav>
 
 <header>
   <h1>2027/1/28（四）台北 → 成田 → 上野 → 越後湯澤</h1>
